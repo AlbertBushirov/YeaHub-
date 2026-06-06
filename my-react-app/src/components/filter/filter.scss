@@ -33,19 +33,25 @@
     font-size: $font-size;
   }
 
-  a {
+  .navigation_link {
     color: $color-a;
     width: max-content;
   }
-  a:hover {
+  .navigation_link:hover {
     text-decoration: underline;
   }
 }
 
 .btn-active {
+  display: inline-block;
+  padding: 10px;
   border: 1px solid $bg-button-active;
+  border-radius: 12px;
 }
 
 .btn-default {
+  display: inline-block;
+  padding: 10px;
   border: $border-default;
+  border-radius: 12px;
 }

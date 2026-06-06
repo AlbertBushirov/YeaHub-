@@ -18,7 +18,6 @@ export function useFetchData(filters) {
 
   const debouncedKeywords = useDeBounce(filters.keywords, 1500);
 
-  // Один эффект для справочников (спеки и скиллы)
   useEffect(() => {
     const fetchDataSpecializations = async () => {
       try {
@@ -44,7 +43,6 @@ export function useFetchData(filters) {
     fetchDataSpecializations();
   }, []);
 
-  // Эффект для вопросов
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -88,6 +86,5 @@ export function useFetchData(filters) {
     selectedLevels,
     selectedRating,
   ]);
-
   return { questions, specializations, skills };
 }

@@ -1,32 +1,32 @@
 import "./App.scss";
-import { Header } from "../header/header";
-import { Page } from "../page/page";
-import { Filter } from "../filter/filter";
-import { Footer } from "../footer/footer";
+
+import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
+
+import { QuestionsContainer } from "../QuestionsContainer/QuestionsContainer";
+import { Layout } from "../../components/layout/Layout";
 import { useFilterState } from "../hooks/useFilterState";
-import { useFetchData } from "../hooks/useFetchData";
 
 function App() {
   const [filterValues, filterActions] = useFilterState();
-  const { questions, specializations, skills } = useFetchData(filterValues);
+  const [title, setTitle] = useState("React, JavaScript");
 
   return (
-    <>
-      <Header />
-      <main>
-        <Page
-          questions={questions}
-          pageNumber={filterValues.pageNumber}
-          setPageNumber={filterActions.setPageNumber}
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route
+          path="questions/:spec?/*"
+          element={
+            <QuestionsContainer
+              filterValues={filterValues}
+              filterActions={filterActions}
+              title={title}
+              setTitle={setTitle}
+            />
+          }
         />
-        <Filter
-          values={filterValues}
-          actions={filterActions}
-          data={{ specializations, skills }}
-        />
-      </main>
-      <Footer />
-    </>
+      </Route>
+    </Routes>
   );
 }
 

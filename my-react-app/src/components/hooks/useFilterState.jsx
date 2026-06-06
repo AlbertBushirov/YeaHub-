@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 export function useFilterState() {
   const [keywords, setKeywords] = useState("");
@@ -8,7 +9,7 @@ export function useFilterState() {
   const [selectedRating, setSelectedRating] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
 
-  // Группируем значения для чтения
+  // значения
   const values = {
     keywords,
     selectedSpec,
@@ -18,7 +19,7 @@ export function useFilterState() {
     pageNumber,
   };
 
-  // Группируем функции для изменения
+  // функции
   const actions = {
     setKeywords,
     setSelectedSpec,

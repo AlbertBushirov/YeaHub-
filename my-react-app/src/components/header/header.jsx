@@ -1,28 +1,39 @@
-import "./header.scss";
 import logo from "../../images/logo.png";
 import logo_Yeahub from "../../images/logo_Yeahub.png";
+import { NavLink } from "react-router-dom";
+import "./header.scss";
 
 export function Header() {
+  const setActive = ({ isActive }) => (isActive ? "active-link" : "");
+
   return (
     <header className="header">
       <div className="header__container">
-        <a href="#" className="header__logo">
+        <NavLink to="/" end className="header__logo">
           <img src={logo} alt="logo_tree" />
           <img src={logo_Yeahub} alt="logo_Yeahub" />
-        </a>
+        </NavLink>
         <nav className="header__nav">
           <ul>
             <li>
-              <a>База вопросов</a>
+              <NavLink to="/questions" className={setActive}>
+                База вопросов
+              </NavLink>
             </li>
             <li>
-              <a>Тренажёр</a>
+              <NavLink to="/#" className={setActive}>
+                Тренажёр
+              </NavLink>
             </li>
             <li>
-              <a>Материалы</a>
+              <NavLink to="/#" className={setActive}>
+                Материалы
+              </NavLink>
             </li>
             <li>
-              <a>Навыки(hh)</a>
+              <NavLink to="/#" className={setActive}>
+                Навыки(hh)
+              </NavLink>
             </li>
           </ul>
         </nav>

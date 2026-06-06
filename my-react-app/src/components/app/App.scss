@@ -5,4 +5,5 @@ main {
   background-color: $bg-main-color;
   padding: 30px 60px 120px;
   gap: 20px;
+  min-height: calc(100vh - 230px);
 }

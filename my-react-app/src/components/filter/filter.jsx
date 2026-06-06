@@ -1,7 +1,7 @@
 import { ListButtons } from "../listButtons/listButtons";
 import "./filter.scss";
 
-export function Filter({ values, actions, data }) {
+export function Filter({ values, actions, data, setTitle }) {
   const {
     keywords,
     selectedSpec,
@@ -59,6 +59,7 @@ export function Filter({ values, actions, data }) {
         buttons={specializations}
         selected={selectedSpec}
         setSelected={setSelectedSpec}
+        setTitle={setTitle}
       />
       <ListButtons
         name="Навыки"

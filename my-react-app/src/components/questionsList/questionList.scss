@@ -9,11 +9,6 @@
   font-size: $font-size;
   width: 804px;
 
-  h1 {
-    font-size: $font-size-h1;
-    font-weight: 500;
-  }
-
   hr {
     border: none;
     height: 1px;
@@ -57,7 +52,6 @@
 
       .details {
         @include flex-column;
-
         &__params {
           margin-top: 24px;
           display: flex;
@@ -68,6 +62,12 @@
             padding: 6px 10px;
             border-radius: 8px;
           }
+        }
+        a {
+          display: block;
+          width: max-content;
+          margin-left: auto;
+          margin-top: 16px;
         }
       }
 
